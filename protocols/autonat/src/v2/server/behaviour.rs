@@ -1,3 +1,6 @@
+// This crate is deprecated, so silence deprecation warnings from the behaviour's own internals.
+#![allow(deprecated)]
+
 use std::{
     collections::{HashMap, VecDeque},
     io,
@@ -20,6 +23,11 @@ use crate::v2::server::handler::{
     dial_request::{self, DialBackCommand, DialBackStatus},
 };
 
+#[deprecated(
+    note = "AutoNAT is being deprecated and will be removed in a future release. For NAT \
+            detection, send a STUN binding request and compare the returned XOR-MAPPED-ADDRESS \
+            with the local address. See https://github.com/libp2p/rust-libp2p/issues/6860."
+)]
 pub struct Behaviour<R = StdRng>
 where
     R: Send + rand::Rng + SeedableRng + 'static,

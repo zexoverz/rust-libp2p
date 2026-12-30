@@ -18,6 +18,9 @@
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 // DEALINGS IN THE SOFTWARE.
 
+// This crate is deprecated, so silence deprecation warnings from the behaviour's own internals.
+#![allow(deprecated)]
+
 mod as_client;
 mod as_server;
 
@@ -52,6 +55,11 @@ use crate::{
 
 /// Config for the [`Behaviour`].
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[deprecated(
+    note = "AutoNAT is being deprecated and will be removed in a future release. For NAT \
+            detection, send a STUN binding request and compare the returned XOR-MAPPED-ADDRESS \
+            with the local address. See https://github.com/libp2p/rust-libp2p/issues/6860."
+)]
 pub struct Config {
     /// Timeout for requests.
     pub timeout: Duration,
@@ -163,6 +171,11 @@ pub enum Event {
 /// reached or not. The confidence increases each time a probe confirms the assumed status, and
 /// decreases if a different status is reported. If the confidence is 0, the status is flipped and
 /// the Behaviour will report the new status in an `OutEvent`.
+#[deprecated(
+    note = "AutoNAT is being deprecated and will be removed in a future release. For NAT \
+            detection, send a STUN binding request and compare the returned XOR-MAPPED-ADDRESS \
+            with the local address. See https://github.com/libp2p/rust-libp2p/issues/6860."
+)]
 pub struct Behaviour {
     // Local peer id
     local_peer_id: PeerId,

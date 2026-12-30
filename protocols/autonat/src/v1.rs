@@ -31,6 +31,7 @@ pub(crate) mod protocol;
 
 pub use libp2p_request_response::{InboundFailure, OutboundFailure};
 
+#[allow(deprecated)]
 pub use self::{
     behaviour::{
         Behaviour, Config, Event, InboundProbeError, InboundProbeEvent, NatStatus,

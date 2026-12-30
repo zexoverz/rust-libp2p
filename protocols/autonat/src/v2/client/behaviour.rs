@@ -1,3 +1,6 @@
+// This crate is deprecated, so silence deprecation warnings from the behaviour's own internals.
+#![allow(deprecated)]
+
 use std::{
     collections::{HashMap, VecDeque},
     fmt::{Debug, Display, Formatter},
@@ -24,6 +27,11 @@ use super::handler::{
 use crate::v2::{Nonce, protocol::DialRequest};
 
 #[derive(Debug, Clone, Copy)]
+#[deprecated(
+    note = "AutoNAT is being deprecated and will be removed in a future release. For NAT \
+            detection, send a STUN binding request and compare the returned XOR-MAPPED-ADDRESS \
+            with the local address. See https://github.com/libp2p/rust-libp2p/issues/6860."
+)]
 pub struct Config {
     /// How many candidates we will test at most.
     pub(crate) max_candidates: usize,
@@ -57,6 +65,11 @@ impl Default for Config {
     }
 }
 
+#[deprecated(
+    note = "AutoNAT is being deprecated and will be removed in a future release. For NAT \
+            detection, send a STUN binding request and compare the returned XOR-MAPPED-ADDRESS \
+            with the local address. See https://github.com/libp2p/rust-libp2p/issues/6860."
+)]
 pub struct Behaviour<R = rand::rngs::StdRng>
 where
     R: rand::Rng + 'static,
