@@ -19,6 +19,8 @@
 // DEALINGS IN THE SOFTWARE.
 
 #![doc = include_str!("../../README.md")]
+// This example demonstrates the deprecated AutoNAT v1 behaviour.
+#![allow(deprecated)]
 
 use std::{error::Error, net::Ipv4Addr, time::Duration};
 

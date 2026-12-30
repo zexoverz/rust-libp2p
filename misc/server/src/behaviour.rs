@@ -1,3 +1,6 @@
+// The AutoNAT behaviour used here is deprecated.
+#![allow(deprecated)]
+
 use std::{str::FromStr, time::Duration};
 
 use libp2p::{

@@ -1,3 +1,6 @@
+// This example demonstrates the deprecated AutoNAT v2 behaviour.
+#![allow(deprecated)]
+
 use std::{error::Error, net::Ipv4Addr, time::Duration};
 
 use clap::Parser;
