@@ -1,5 +1,12 @@
 ## 0.17.0
 
+- Deprecate the AutoNAT v1 and v2 `Behaviour` and `Config` types.
+  The crate will be removed in a future release and the `autonat` re-export dropped from the
+  `libp2p` meta-crate at the next breaking release.
+  To detect a NAT, send a STUN binding request and compare the returned `XOR-MAPPED-ADDRESS`
+  with the local address instead.
+  See [issue 6860](https://github.com/libp2p/rust-libp2p/issues/6860).
+
 - Raise MSRV to 1.89.0.
   See [PR 6777](https://github.com/libp2p/rust-libp2p/pull/6777).
 
