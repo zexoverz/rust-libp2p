@@ -1,3 +1,6 @@
+// These tests exercise the deprecated AutoNAT behaviour on purpose.
+#![allow(deprecated)]
+
 use std::{sync::Arc, time::Duration};
 
 use libp2p_autonat::v2::{

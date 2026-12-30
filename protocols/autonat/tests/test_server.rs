@@ -18,6 +18,9 @@
 // FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 // DEALINGS IN THE SOFTWARE.
 
+// These tests exercise the deprecated AutoNAT behaviour on purpose.
+#![allow(deprecated)]
+
 use std::{num::NonZeroU32, time::Duration};
 
 use libp2p_autonat::{
